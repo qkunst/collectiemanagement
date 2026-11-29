@@ -294,6 +294,7 @@ RSpec.describe "Users::OmniauthCallbacks", type: :request do
           email: "testuser@example.com",
           oauth_provider: "google_oauth2",
           oauth_subject: "google-uid-123",
+          issuer: "google_oauth2/example.com",
           email_confirmed: true
         )
       )
