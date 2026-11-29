@@ -54,18 +54,21 @@ module User::OAuthUserExtensions
   end
 
   class_methods do
-    def find_or_initialize_from_oauth_provided_data oauth_subject:, email:, oauth_provider:
+    def find_or_initialize_from_oauth_provided_data oauth_subject:, email:, oauth_provider:, issuer: nil
       raise "Subject empty" if oauth_subject.blank?
       raise "Provider empty" if oauth_provider.blank?
 
-      User.find_by(oauth_subject: oauth_subject, oauth_provider: oauth_provider) || User.where("users.email ILIKE ?", email).find_by(oauth_subject: nil, oauth_provider: nil) || User.new(email: email, password: Devise.friendly_token[0, 48])
+      User.find_by(oauth_subject:, oauth_provider:, issuer:) ||
+        User.email(email).find_by(oauth_provider: "azureactivedirectory", issuer:) || # azure issues different sub per app
+        User.email(email).find_by(oauth_subject: nil, oauth_provider: nil, issuer: nil) ||
+        User.new(email: email, password: Devise.friendly_token[0, 48])
     end
 
     def from_omniauth_callback_data(data)
       if !data.is_a?(Users::OmniauthCallbackData) || !data.valid?
         raise ArgumentError.new("invalid omniauth data passed")
       else
-        user = find_or_initialize_from_oauth_provided_data(oauth_provider: data.oauth_provider, email: data.email)
+        user = find_or_initialize_from_oauth_provided_data(oauth_subject: data.oauth_subject, oauth_provider: data.oauth_provider, email: data.email)
         user.oauth_provider = data.oauth_provider
         user.oauth_subject = data.oauth_subject
         user.email = data.email
@@ -81,8 +84,6 @@ module User::OAuthUserExtensions
 
         if user.issuer && user.issuer.issuer != data.issuer
           raise "Attempt to sign in to this user from a untrusted different identity provider: #{user.issuer.issuer} != #{data.issuer}"
-        elsif user.oauth_subject != data.oauth_subject && user.oauth_provider != "azureactivedirectory"
-          raise "Attempt to sign in to this user from a untrusted different identity provider with a different subject: #{user.issuer.issuer} is still #{data.issuer}, but  #{user.oauth_subject} != #{data.oauth_subject} or "
         end
 
         user.issuer = data.issuer

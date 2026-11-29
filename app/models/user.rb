@@ -89,6 +89,7 @@ class User < ApplicationRecord
   scope :inactive, -> { other.left_outer_joins(:collections).where(collections_users: {id: nil}) }
   scope :confirmed, -> { where.not(confirmed_at: nil) }
   scope :recently_updated, -> { where("users.updated_at > ?", 1.month.ago) }
+  scope :email, ->(email) { where("users.email ILIKE ?", email) }
 
   delegate :can?, to: :ability
 
