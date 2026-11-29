@@ -51,4 +51,14 @@ describe "Initializers" do
       expect(Devise.password_length.min).to be >= 12
     end
   end
+
+  describe "Logging" do
+    it "filters private data [QSECIMP0035]" do
+      expect(Rails.application.config.filter_parameters).to include :passw
+      expect(Rails.application.config.filter_parameters).to include :email
+      expect(Rails.application.config.filter_parameters).to include :token
+      expect(Rails.application.config.filter_parameters).to include :otp
+      expect(Rails.application.config.filter_parameters).to include :secret
+    end
+  end
 end
