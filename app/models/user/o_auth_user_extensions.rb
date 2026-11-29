@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module OAuthUserExtensions
+module User::OAuthUserExtensions
   class Error < StandardError
   end
 
