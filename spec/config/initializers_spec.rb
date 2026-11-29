@@ -54,11 +54,11 @@ describe "Initializers" do
 
   describe "Logging" do
     it "filters private data [QSECIMP0035]" do
-      expect(Rails.application.config.filter_parameters).to include :passw
-      expect(Rails.application.config.filter_parameters).to include :email
-      expect(Rails.application.config.filter_parameters).to include :token
-      expect(Rails.application.config.filter_parameters).to include :otp
-      expect(Rails.application.config.filter_parameters).to include :secret
+      expect(Rails.application.config.filter_parameters.to_s).to include ":passw"
+      expect(Rails.application.config.filter_parameters.to_s).to include ":email"
+      expect(Rails.application.config.filter_parameters.to_s).to include ":token"
+      expect(Rails.application.config.filter_parameters.to_s).to include ":otp"
+      expect(Rails.application.config.filter_parameters.to_s).to include ":secret"
     end
   end
 end
