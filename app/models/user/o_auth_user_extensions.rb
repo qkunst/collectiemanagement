@@ -57,7 +57,6 @@ module User::OAuthUserExtensions
     def find_or_initialize_from_oauth_provided_data oauth_subject:, email:, oauth_provider:, issuer: nil
       raise "Subject empty" if oauth_subject.blank?
       raise "Provider empty" if oauth_provider.blank?
-
       User.find_by(oauth_subject:, oauth_provider:, issuer:) ||
         User.email(email).find_by(oauth_provider: "azureactivedirectory", issuer:) || # azure issues different sub per app
         User.email(email).find_by(oauth_subject: nil, oauth_provider: nil, issuer: nil) ||
@@ -68,7 +67,7 @@ module User::OAuthUserExtensions
       if !data.is_a?(Users::OmniauthCallbackData) || !data.valid?
         raise ArgumentError.new("invalid omniauth data passed")
       else
-        user = find_or_initialize_from_oauth_provided_data(oauth_subject: data.oauth_subject, oauth_provider: data.oauth_provider, email: data.email)
+        user = find_or_initialize_from_oauth_provided_data(oauth_subject: data.oauth_subject, oauth_provider: data.oauth_provider, email: data.email, issuer: data.issuer)
         user.oauth_provider = data.oauth_provider
         user.oauth_subject = data.oauth_subject
         user.email = data.email

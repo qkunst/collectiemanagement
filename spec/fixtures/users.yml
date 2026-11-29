@@ -89,6 +89,7 @@ admin:
   name: Administrator
   oauth_provider: google_oauth2
   oauth_subject: 1
+  issuer: google_oauth2/qkunst.nl
   domain: murb.nl
   encrypted_password: $2a$10$s/x8ancC7e8swZmETRemL.AEaOvcfBq3Hmwm3Luxt49HWAAhUvmyy
   confirmed_at: 2000-01-01T01:00
@@ -106,6 +107,7 @@ super_admin:
   oauth_provider: google_oauth2
   oauth_subject: 2
   domain: qkunst.nl
+  issuer: google_oauth2/qkunst.nl
   name: Administrator
   encrypted_password: $2a$10$s/x8ancC7e8swZmETRemL.AEaOvcfBq3Hmwm3Luxt49HWAAhUvmyy
   confirmed_at: 2000-01-01T01:00
@@ -245,6 +247,7 @@ collection_with_works_user:
   appraiser: false
   compliance: true
   oauth_provider: google_oauth2
+  issuer: google_oauth2/murb.nl
   oauth_subject: 3
   encrypted_password: $2a$10$s/x8ancC7e8swZmETRemL.AEaOvcfBq3Hmwm3Luxt49HWAAhUvmyy
   collections:
