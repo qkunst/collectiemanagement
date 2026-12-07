@@ -69,8 +69,8 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
 
     it "should not allow password login as admin user" do
       password_login(user)
-      expect(page.text).to match("Log in met uw Google account")
-      expect(page.text).not_to match("Log in met uw Microsoft account")
+      expect(page.text).to match("Log in met Google")
+      expect(page.text).not_to match("Log in met Microsoft")
     end
   end
 
