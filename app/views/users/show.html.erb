@@ -1,0 +1,21 @@
+    <h2><%= @user.email %> </h2>
+    <nav class="sub-nav bottom-nav hide-for-print" aria-label="Collectiegebruikersacties">
+      <ul class="menu right-aligned menu--only-buttons">
+        <% if can?(:edit, @user) %>
+          <%= link_to('Bewerk gebruiker', edit_user_path(@user), class: [:primary, :button]) %>
+          <%= button_to('Deactiveer gebruiker', user_path(@user), method: :patch, params: {"user[collection_ids][]": "0"}, data: {confirm: "Weet u zeker dat u deze gebruiker wilt deactiveren?"}, class: [:button, :alert]) %>
+        <% end %>
+        <% if can?(:destroy, @user) %>
+          <%= button_to('Verwijder gebruiker', user_path(@user), method: :delete, data: {confirm: "Weet u zeker dat u deze gebruiker wilt verwijderen?"}, class: [:button, :alert]) %>
+        <% end %>
+      </ul>
+    </nav>
+
+    <p>Deze gebruiker wordt <strong><%= @user.activated? ? "wel" : "niet" %></strong> als geactiveerd beschouwd.</p>
+
+     <%= definition_list_for @user do %>
+        <%= define_unless_blank :role %>
+        <%= define_unless_blank :role_manager %>
+        <%= define_unless_blank :accessible_collections %>
+        <%= define_unless_blank :oauth_provider %>
+    <% end %>
