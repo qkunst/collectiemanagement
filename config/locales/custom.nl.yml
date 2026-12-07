@@ -780,6 +780,7 @@ nl:
         order: Volgorde
         hide: Verberg
         role_manager: Rollenbeheerder
+        roles: Rollen
         qkunst: QKunst registratiemedewerker
         admin: Administrator (heeft toegang tot alle collecties en functies)
         collections: "Collecties waartoe deze gebruiker toegang toe heeft"
@@ -794,6 +795,9 @@ nl:
         remember_me: "Onthoud mij"
         city: "Stad"
         company_name: "Bedrijfsnaam"
+        role: Rol
+        accessible_collections: Toegankelijke collecties
+        oauth_provider: Single Sign On (SSO)
       work_status:
         hide: Verberg
         name: Naam

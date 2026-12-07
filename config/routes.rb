@@ -49,7 +49,7 @@ Rails.application.routes.draw do
     omniauth_callbacks: "users/omniauth_callbacks",
     sessions: "users/sessions"
   }
-  resources :users, only: [:index, :edit, :update, :destroy]
+  resources :users, only: [:show, :index, :edit, :update, :destroy]
   get "users/oauth"
 
   resources :conditions

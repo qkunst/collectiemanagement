@@ -216,7 +216,7 @@ class User < ApplicationRecord
   end
 
   def generate_api_key!
-    self.api_key = SecureRandom.hex(64)
+    update(api_key: SecureRandom.hex(64))
   end
 
   def schedule_sync_stored_user_names

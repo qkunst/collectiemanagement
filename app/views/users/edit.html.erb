@@ -1,6 +1,17 @@
 <div class="row">
   <div class="columns">
-    <h2>Bewerk <%= @user.email %> <small><%= link_to('Verwijder gebruiker', user_path(@user), method: :delete, data: {confirm: "Weet u zeker dat u deze gebruiker wilt verwijderen?"}, class: :warn) if can?(:destroy, @user) %></small></h2>
+    <h2>Bewerk <%= @user.email %> </h2>
+    <nav class="sub-nav bottom-nav hide-for-print" aria-label="Collectiegebruikersacties">
+      <ul class="menu right-aligned menu--only-buttons">
+        <% if can?(:edit, @user) %>
+          <%= button_to('Deactiveer gebruiker', user_path(@user), method: :patch, params: {"user[collection_ids][]": "0"}, data: {confirm: "Weet u zeker dat u deze gebruiker wilt deactiveren?"}, class: [:button, :alert]) %>
+       <% end %>
+        <% if can?(:destroy, @user) %>
+          <%= button_to('Verwijder gebruiker', user_path(@user), method: :delete, data: {confirm: "Weet u zeker dat u deze gebruiker wilt verwijderen?"}, class: [:button, :alert]) %>
+        <% end %>
+      </ul>
+    </nav>
+
     <p>Deze gebruiker wordt <strong><%= @user.activated? ? "wel" : "niet" %></strong> als geactiveerd beschouwd.
       <% if @user.current_sign_in_at %>
         De gebruiker is het laatst ingelogd op <%= I18n.l(@user.current_sign_in_at, format: :long) %>.

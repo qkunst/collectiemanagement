@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class UsersController < ApplicationController
-  before_action :set_user, only: [:edit, :update, :destroy]
+  before_action :set_user, only: [:show, :edit, :update, :destroy]
   skip_before_action :authenticate_activated_user!, only: [:oauth]
   authorize_resource except: [:oauth]
 
@@ -15,6 +15,10 @@ class UsersController < ApplicationController
     other_users = current_user.accessible_users.other.confirmed.order(:email)
     @external_users = other_users.has_collections.to_a
     @unregistered_users = other_users.recently_updated.all - @external_users
+  end
+
+  def show
+    authorize! :show, @user
   end
 
   def edit
@@ -55,7 +59,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    authenticate_admin_user!
+    authorize! :manage, @user
     parameters = params.require(:user).permit(:role, :role_manager, :receive_mails, :name, collection_ids: [])
     current_untouchable_collections = @user.collections.map(&:id) - current_user.accessible_collections.map(&:id)
     parameters["collection_ids"] = (parameters["collection_ids"].map(&:to_i) & current_user.accessible_collections.map(&:id)) + current_untouchable_collections
@@ -75,6 +79,9 @@ class UsersController < ApplicationController
   end
 
   def set_user
+    authorize! :read, User
+
     @user = current_user.accessible_users.find_by_id(params[:id])
+    authorize! :read, @user
   end
 end

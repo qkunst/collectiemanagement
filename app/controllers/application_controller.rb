@@ -71,14 +71,14 @@ class ApplicationController < ActionController::Base
       begin
         @collection = current_user.accessible_collections.find(params[:collection_id])
       rescue
-        redirect_to root_path, {alert: "U heeft geen toegang tot deze collectie"}
+        redirect_to root_path, alert: "U heeft geen toegang tot deze collectie"
       end
     elsif @work
       @collection = @work.collection
     end
     if @collection
       redirect_options = offline? ? {} : {alert: "U heeft geen toegang tot deze collectie"}
-      redirect_to root_path, redirect_options unless @collection.can_be_accessed_by_user(current_user)
+      redirect_to root_path, **redirect_options unless @collection.can_be_accessed_by_user(current_user)
     end
   end
 
@@ -98,7 +98,7 @@ class ApplicationController < ActionController::Base
       authenticate_user!
       if current_user
         redirect_options = offline? ? {} : {alert: "Alleen medewerkers van #{I18n.t("organisation.name")} kunnen deze pagina bekijken"}
-        redirect_to root_path, redirect_options unless current_user.qkunst?
+        redirect_to root_path, **redirect_options unless current_user.qkunst?
       end
     end
   end
@@ -107,7 +107,7 @@ class ApplicationController < ActionController::Base
     set_collection
     unless current_user.qkunst? || @collection
       redirect_options = offline? ? {} : {alert: "U dient een #{I18n.t("organisation.name")} medewerker te zijn"}
-      redirect_to root_path, redirect_options
+      redirect_to root_path, **redirect_options
     end
   end
 
@@ -123,7 +123,7 @@ class ApplicationController < ActionController::Base
     authenticate_user!
     if current_user
       redirect_options = offline? ? {} : {alert: "U heeft geen toegang tot deze pagina"}
-      redirect_to root_path, redirect_options unless roles.collect { |a| current_user.send(a) }.include? true
+      redirect_to root_path, **redirect_options unless roles.collect { |a| current_user.send(a) }.include? true
     end
   end
 
@@ -134,7 +134,7 @@ class ApplicationController < ActionController::Base
       authenticate_user!
       if current_user
         redirect_options = offline? ? {} : {alert: "Alleen geactiveerde gebruikers kunnen deze pagina bekijken. Nog niet geactiveerd? Neem contact op met #{I18n.t("organisation.name")}."}
-        redirect_to root_path, redirect_options unless current_user.activated?
+        redirect_to root_path, **redirect_options unless current_user.activated?
       end
     end
   end
