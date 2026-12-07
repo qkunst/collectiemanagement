@@ -11,6 +11,7 @@ class RinseAndCleanWorker
     Work.update_artist_name_rendered!
     Artist.destroy_all_artists_with_no_name_that_have_works_that_already_belong_to_artists_with_a_name!
     Artist.collapse_by_name!({only_when_created_at_date_is_equal: true})
+    # TODO test: Artist.collapse_by_rkd_artist!
     CachedApi.purge
   end
 end

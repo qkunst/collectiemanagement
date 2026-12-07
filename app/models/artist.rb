@@ -382,9 +382,26 @@ class Artist < ApplicationRecord
       groups
     end
 
+    def group_by_rkd_artist_id
+      groups = {}
+      order_by(:created_at).all.find_each do |artist|
+        groups[artist.rkd_artist_id] = [] unless groups[artist.rkd_artist_id]
+        groups[artist.rkd_artist_id] << artist.id
+      end
+      groups
+    end
+
     def collapse_by_name!(options = {})
       options = {only_when_created_at_date_is_equal: true}.merge(options)
       group_by_name.each do |name, ids|
+        first = ids.delete_at(0)
+        first_artist = Artist.find(first)
+        first_artist.combine_artists_with_ids(ids, options)
+      end
+    end
+
+    def collapse_by_rkd_artist!(options = {})
+      group_by_rkd_artist_id.each do |name, ids|
         first = ids.delete_at(0)
         first_artist = Artist.find(first)
         first_artist.combine_artists_with_ids(ids, options)
