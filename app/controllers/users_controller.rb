@@ -18,6 +18,7 @@ class UsersController < ApplicationController
   end
 
   def show
+    redirect_to root_path if @user.nil?
     authorize! :show, @user
   end
 

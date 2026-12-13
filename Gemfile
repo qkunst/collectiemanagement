@@ -61,6 +61,7 @@ gem "devise" # , git: "https://github.com/heartcombo/devise.git"
 # gem 'omniauth-google-oauth2'
 gem "carrierwave"
 gem "carrierwave-imageoptimizer"
+override "carrierwave", version: :ignore_upper
 # gem "carrierwave-vips" # transforming images
 gem "mini_magick" # fallback for vips
 gem "nokogiri"
