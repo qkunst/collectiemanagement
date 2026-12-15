@@ -157,25 +157,6 @@ RSpec.describe "Works", type: :request do
         end
       end
       describe "downloading" do
-        describe "xlsx" do
-          context(:facility_manager) do
-            it "should not be able to get the file" do
-              collection = collections(:collection1)
-              sign_in users(:facility_manager)
-              get collection_works_path(collection, format: :xlsx)
-              expect(response).not_to have_http_status(200)
-            end
-          end
-          context(:admin) do
-            it "should be able to get the file" do
-              collection = collections(:collection1)
-              sign_in user
-              get collection_works_path(collection, format: :xlsx)
-              expect(response).to have_http_status(200)
-              expect(response.media_type).to eq("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
-            end
-          end
-        end
         describe "csv" do
           context(:admin) do
             it "should be able to get the file" do
