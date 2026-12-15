@@ -48,17 +48,6 @@ class BasicFileUploader < CarrierWave::Uploader::Base
   #   "something.jpg" if original_filename
   # end
 
-  def filename
-    if original_filename
-      model.write_attribute(:name, original_filename) if model.methods.include?(:file_name) && !model.name?
-      if model && model.read_attribute(mounted_as).present?
-        model.read_attribute(mounted_as)
-      elsif original_filename.present?
-        "#{secure_token}.#{file.extension}"
-      end
-    end
-  end
-
   def to_be_path version = nil
     store_path.gsub(file.filename, "")
   end
