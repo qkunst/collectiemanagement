@@ -175,7 +175,7 @@ class Message < ApplicationRecord
 
   def send_notification
     notifyable_users.each do |user|
-      MessageMailer.new_message(user, reload).deliver_now
+      MessageMailer.new_message(user, self).deliver_later
     end
   end
 
