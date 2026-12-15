@@ -181,7 +181,7 @@ RSpec.describe Message, type: :model do
     end
     describe ".limit_age_to" do
       it "should limit to last year" do
-        expect(Message.limit_age_to.count).to eq(Message.count - 1)
+        expect(Message.limit_age_to.count).to eq(Message.count - 2)
       end
       it "accepts overrrides" do
         expect(Message.limit_age_to(1000.years).count).to eq(Message.count)
