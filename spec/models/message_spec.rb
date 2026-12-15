@@ -43,6 +43,11 @@ RSpec.describe Message, type: :model do
       m_o.reload
       expect(m_o.actioned_upon_by_qkunst_admin?).to eq(true)
     end
+    it "sends an email" do
+      m = Message.new(from_user: users(:user1), message: "abc", subject: "abc")
+      expect(MessageMailer).to receive(:new_message).exactly(m.notifyable_users.count).and_call_original
+      m.save
+    end
   end
   describe "methods" do
     describe "set_from_user_name!" do
