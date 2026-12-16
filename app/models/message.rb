@@ -70,7 +70,7 @@ class Message < ApplicationRecord
   before_save :set_from_user_name!
   before_create :set_conversation_start_message
 
-  after_create :send_notification
+  after_create_commit :send_notification
   after_create :set_previous_message_as_actioned_upon_by_qkunst_admin_when_replied_to
 
   time_as_boolean :actioned_upon_by_qkunst_admin
