@@ -9,6 +9,8 @@ class SourceQkunstbeheer::SidekiqErrorLogger
   end
 end
 
+Rails.application.config.action_mailer.deliver_later_queue_name = "qkunst_quick"
+
 Sidekiq.configure_server do |config|
   config.client_middleware do |chain|
     chain.add SidekiqUniqueJobs::Middleware::Client unless Rails.env.test? || Rails.env.gitlabci?
