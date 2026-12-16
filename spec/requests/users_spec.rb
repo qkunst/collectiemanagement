@@ -13,6 +13,13 @@ require "rails_helper"
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
 RSpec.describe "/users", type: :request do
+  describe "GET /users/oauth?methods[]=azureactivedirectory" do
+    it "is accessible by default (default devise controller)" do
+      get "/users/oauth?methods[]=azureactivedirectory"
+      expect(response).to be_successful
+    end
+  end
+
   describe "GET /users/password/new [QSECIMP0006]" do
     it "is accessible by default (default devise controller)" do
       get new_user_password_path
