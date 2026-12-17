@@ -17,6 +17,10 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     data.groups = []
     data.roles = []
 
+    data.oauth_expires_at = omniauth_data.credentials&.expires_at
+    data.oauth_refresh_token = omniauth_data.credentials&.refresh_token
+    data.oauth_access_token = omniauth_data.credentials&.token
+
     create_user_with_callback_data(data, "Google")
   end
 
@@ -51,6 +55,10 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
 
     data.groups = data.raw_open_id_token["groups"]&.map(&:to_s) || []
     data.roles = data.raw_open_id_token["wids"]&.map(&:to_s) || []
+
+    data.oauth_expires_at = omniauth_data.credentials&.expires_at
+    data.oauth_refresh_token = omniauth_data.credentials&.refresh_token
+    data.oauth_access_token = omniauth_data.credentials&.token
 
     create_user_with_callback_data(data, "Microsoft")
   end
