@@ -6,9 +6,8 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
   let(:user) { users(:qkunst) }
   include FeatureHelper
 
-  GOOGLE_BUTTON_TEXT = "Log in met uw Google account"
-  MICROSOFT_BUTTON_TEXT = "Log in met uw Microsoft account"
-
+  let(:google_button_text) { "Log in met uw Google account" }
+  let(:microsoft_button_text) { "Log in met uw Microsoft account" }
 
   it "should sign in a regular user using password login" do
     password_login(user)
@@ -73,15 +72,15 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
 
     it "should not allow password login as admin user" do
       password_login(user)
-      expect(page.text).to match(GOOGLE_BUTTON_TEXT)
-      expect(page.text).not_to match(MICROSOFT_BUTTON_TEXT)
+      expect(page.text).to match(google_button_text)
+      expect(page.text).not_to match(microsoft_button_text)
     end
   end
 
   it "/users/oauth should allow for logging in with both Google and Microsoft" do
     visit "/users/oauth"
-    expect(page.text).to match(GOOGLE_BUTTON_TEXT)
-    expect(page.text).to match(MICROSOFT_BUTTON_TEXT)
+    expect(page.text).to match(google_button_text)
+    expect(page.text).to match(microsoft_button_text)
   end
 
   it "should allow oauth login as never oauthed admin user" do

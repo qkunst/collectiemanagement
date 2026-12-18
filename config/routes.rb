@@ -43,12 +43,23 @@ Rails.application.routes.draw do
   resources :messages do
     get "new_reply" => "messages#new"
   end
+
   devise_for :users, controllers: {
     confirmation: "confirmation",
     registrations: "registrations",
     omniauth_callbacks: "users/omniauth_callbacks",
     sessions: "users/sessions"
   }
+
+  devise_scope :user do
+    %i[azureactivedirectory central_login google_oauth2].each do |provider|
+      match "users/auth/#{provider}/callback/:provider_uuid",
+        to: "users/omniauth_callbacks##{provider}",
+        as: "#{provider}_omniauth_callback",
+        via: [:get, :post]
+    end
+  end
+
   get "users/oauth"
   resources :users, only: [:show, :index, :edit, :update, :destroy]
 
