@@ -1,11 +1,16 @@
 # frozen_string_literal: true
 
+CALLBACK_URL_MATCHER = /\A\/users\/auth\/([a-z0-9_]{5,})\/callback\/?([0-z0-9-]*)$/
+GOOGLE_OAUTH2_CALLBACK_URL_MATCHER = /\A\/users\/auth\/google_oauth2\/callback\/?([0-z0-9-]*)$/
+AZUREACTIVEDIRECTORY_CALLBACK_URL_MATCHER = /\A\/users\/auth\/azureactivedirectory\/callback\/?([0-z0-9-]*)$/
+CENTRAL_LOGIN_CALLBACK_URL_MATCHER = /\A\/users\/auth\/central_login\/callback\/?([0-z0-9-]*)$/
+
 SETUP_PROC = lambda do |env|
   request = Rack::Request.new(env)
   strategy = env["omniauth.strategy"]
-
-  if request.path.to_s.match?(/callback/)
-    uuid = env["rack.session"][:provider_uuid]
+  if request.path.to_s.match?(CALLBACK_URL_MATCHER)
+    match_data = request.path.to_s.match(CALLBACK_URL_MATCHER)
+    uuid = env["rack.session"][:provider_uuid] || match_data[2]
     provider = Auth::Provider.find_by(strategy: strategy.name, uuid:)
   else
     provider_uuid = request.params["provider_uuid"]
@@ -22,6 +27,18 @@ SETUP_PROC = lambda do |env|
     strategy.options[:client_options] = provider.options&.[]("client_options")
     strategy.options[:client_secret] = provider.secret
   end
+end
+
+AZURE_CALLBACK_PATH_PROC = lambda do |env|
+  env["PATH_INFO"].match?(AZUREACTIVEDIRECTORY_CALLBACK_URL_MATCHER)
+end
+
+GOOGLE_OAUTH2_CALLBACK_PATH_PROC = lambda do |env|
+  env["PATH_INFO"].match?(GOOGLE_OAUTH2_CALLBACK_URL_MATCHER)
+end
+
+CENTRAL_LOGIN_CALLBACK_PATH_PROC = lambda do |env|
+  env["PATH_INFO"].match?(CENTRAL_LOGIN_CALLBACK_URL_MATCHER)
 end
 
 # Use this hook to configure devise mailer, warden hooks and so forth.
@@ -266,9 +283,13 @@ Devise.setup do |config|
   # up on your models and hooks.
   # config.omniauth :github, 'APP_ID', 'APP_SECRET', scope: 'user,public_repo'
 
-  config.omniauth :google_oauth2, Rails.application.credentials.google_client_id, Rails.application.credentials.google_client_secret, {scope: "userinfo.email,userinfo.profile,openid", prompt: "select_account"}
-  config.omniauth :azureactivedirectory, Rails.application.credentials.azure_client_id, "common", {scope: "openid email profile", prompt: "select_account", setup: SETUP_PROC}
-  config.omniauth :central_login, Rails.application.credentials.central_login_id, Rails.application.credentials.central_login_secret, {client_options: {site: Rails.application.credentials.central_login_site}, scope: "openid email profile", setup: SETUP_PROC}
+  # GOOGLE_OAUTH2_CALLBACK_URL_MATCHER
+  # AZUREACTIVEDIRECTORY_CALLBACK_URL_MATCHER
+  # CENTRAL_LOGIN_CALLBACK_URL_MATCHER
+  #
+  config.omniauth :google_oauth2, Rails.application.credentials.google_client_id, Rails.application.credentials.google_client_secret, {scope: "userinfo.email,userinfo.profile,openid", prompt: "select_account", callback_path: GOOGLE_OAUTH2_CALLBACK_PATH_PROC, setup: SETUP_PROC}
+  config.omniauth :azureactivedirectory, Rails.application.credentials.azure_client_id, "common", {scope: "openid email profile", prompt: "select_account", callback_path: AZURE_CALLBACK_PATH_PROC, setup: SETUP_PROC}
+  config.omniauth :central_login, Rails.application.credentials.central_login_id, Rails.application.credentials.central_login_secret, {client_options: {site: Rails.application.credentials.central_login_site}, scope: "openid email profile", callback_path: CENTRAL_LOGIN_CALLBACK_PATH_PROC, setup: SETUP_PROC}
 
   config.parent_mailer = "ApplicationMailer"
 

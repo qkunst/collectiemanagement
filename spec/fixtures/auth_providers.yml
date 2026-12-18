@@ -29,7 +29,7 @@ google_oauth2:
   uuid: 157c44b0-45ce-487a-ae4d-6953f74a0a62
 
 azure_activedirectory:
-  strategy: azure_activedirectory
+  strategy: azureactivedirectory
   client_id: test-azure-client-id
   secret: test-azure-secret
   created_at: 2024-01-01 00:00:00

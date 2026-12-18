@@ -285,6 +285,74 @@ RSpec.describe "Users::OmniauthCallbacks", type: :request do
     end
   end
 
+  describe "POST /users/auth/azureactivedirectory/callback/:provider_uuid" do
+    let(:auth_provider) { auth_providers(:azure_activedirectory) }
+
+    context "with valid auth data" do
+      before do
+        OmniAuth.config.mock_auth[:azureactivedirectory] = OmniAuth::AuthHash.new(valid_azure_auth)
+      end
+
+      after do
+        OmniAuth.config.mock_auth[:azureactivedirectory] = nil
+      end
+
+      it "does not create and sign in the user if the path is nonexisting" do
+        expect do
+          post azureactivedirectory_omniauth_callback_path("nonexisting")
+        end.not_to change(User, :count)
+      end
+
+      it "creates and signs in the user" do
+        expect do
+          post azureactivedirectory_omniauth_callback_path(auth_provider.uuid)
+        end.to change(User, :count).by(1)
+
+        expect(response).to be_redirect
+        expect(controller.current_user).to be_present
+      end
+
+      it "sets the correct user attributes" do
+        post azureactivedirectory_omniauth_callback_path(auth_provider.uuid)
+
+        user = User.last
+        expect(user.oauth_subject).to eq("azure-uid-789")
+        expect(user.oauth_provider).to eq("azureactivedirectory")
+        expect(user.email).to eq("azureuser@example.com")
+        expect(user.qkunst).to be_falsey
+        expect(user.confirmed?).to be true
+      end
+
+      it "stores groups and roles as strings" do
+        post azureactivedirectory_omniauth_callback_path(auth_provider.uuid)
+
+        user = User.last
+        expect(user.raw_open_id_token).to be_present
+      end
+    end
+
+    context "with invalid auth data" do
+      let(:invalid_auth) do
+        valid_azure_auth.tap { |h| h[:info].delete(:email) }
+      end
+
+      before do
+        OmniAuth.config.mock_auth[:azureactivedirectory] = OmniAuth::AuthHash.new(invalid_auth)
+      end
+
+      after do
+        OmniAuth.config.mock_auth[:azureactivedirectory] = nil
+      end
+
+      it "redirects to registration with an alert" do
+        post user_azureactivedirectory_omniauth_callback_path
+
+        expect(response).to redirect_to(new_user_registration_url)
+        expect(flash[:alert]).to be_present
+      end
+    end
+  end
+
   describe "user already exists with matching oauth credentials" do
     before do
       OmniAuth.config.mock_auth[:google_oauth2] = OmniAuth::AuthHash.new(valid_google_auth)

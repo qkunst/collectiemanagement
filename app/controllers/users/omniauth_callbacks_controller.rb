@@ -2,6 +2,7 @@
 
 class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   skip_before_action :verify_authenticity_token
+  before_action :redirect_unknown_provider, if: :unknown_provider?
 
   def google_oauth2
     data = Users::OmniauthCallbackData.new(oauth_subject: omniauth_data["uid"].to_s, oauth_provider: "google_oauth2")
@@ -44,7 +45,10 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 
   def azureactivedirectory
-    data = Users::OmniauthCallbackData.new(oauth_subject: omniauth_data["uid"].to_s, oauth_provider: omniauth_data["provider"].to_s)
+    data = Users::OmniauthCallbackData.new(
+      oauth_subject: omniauth_data["uid"].to_s,
+      oauth_provider: omniauth_data["provider"].to_s
+    )
     data.email = omniauth_data.info[:email].to_s
     data.email_confirmed = true
     data.name = omniauth_data.info[:name].to_s
@@ -88,6 +92,15 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   end
 
   private
+
+  def unknown_provider?
+    uuid = params[:provider_uuid]
+    uuid.present? && Auth::Provider.find_by(strategy: action_name, uuid:).nil?
+  end
+
+  def redirect_unknown_provider
+    redirect_to new_user_session_path, alert: "Authentication failed: unknown provider."
+  end
 
   def omniauth_data
     request.env["omniauth.auth"]
