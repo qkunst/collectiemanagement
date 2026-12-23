@@ -17,7 +17,7 @@
         <%= f.label :decimal_separator %>
         <%= f.select :decimal_separator, [",","."], value: @import_collection.decimal_separator_with_fallback %>
         <div class="hint">In Nederland is dit over het algemeen een komma, in de VS een punt.</div>
-        <%= f.input :merge_data, as: :boolean, hint: "Het rijnummer waarin de kolomhoofden staan" %>
+        <%= f.input :merge_data, as: :boolean, hint: "Voeg gegevens met bestaande werken samen (verplicht als werken met (database) werk-ID geïmporteerd worden)" %>
         <%= f.input :primary_key, collection: ImportCollection::PRIMARY_KEY_VALUES.collect{|a| [Work.human_attribute_name(a), a]} %>
       </div>
       </div>
