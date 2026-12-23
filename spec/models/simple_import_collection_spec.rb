@@ -19,7 +19,7 @@ RSpec.describe SimpleImportCollection, type: :model do
   describe "initialization" do
     it "sets defaults" do
       expect(subject.merge_data).to be_truthy
-      expect(subject.primary_key).to eq(:stock_number)
+      expect(subject.primary_key).to eq("stock_number")
       expect(subject.decimal_separator).to eq(",")
     end
   end
