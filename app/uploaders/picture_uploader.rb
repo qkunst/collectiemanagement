@@ -5,7 +5,7 @@ class PictureUploader < CarrierWave::Uploader::Base
   # include CarrierWave::RMagick
   # include CarrierWave::Vips
   include CarrierWave::MiniMagick
-  include CarrierWave::ImageOptimizer
+  include CarrierWave::ImageOptim
   include SecureUploadFilename
 
   # Choose what kind of storage to use for this uploader:

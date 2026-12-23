@@ -6,7 +6,7 @@ class UnsecureTmpBasicPictureUploader < CarrierWave::Uploader::Base
   # include CarrierWave::Vips
   include CarrierWave::MiniMagick
 
-  include CarrierWave::ImageOptimizer
+  include CarrierWave::ImageOptim
 
   # Choose what kind of storage to use for this uploader:
   storage :file

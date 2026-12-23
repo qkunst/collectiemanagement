@@ -212,9 +212,9 @@ GEM
       image_processing (>= 1.1, < 3)
       marcel (>= 1.0.0, < 3)
       ssrf_filter (~> 1.0)
-    carrierwave-imageoptimizer (1.6.0)
-      carrierwave (>= 0.8, < 3.0)
-      image_optimizer (~> 1.6)
+    carrierwave-imageoptim (0.1.5)
+      carrierwave (>= 0.10, < 1.3)
+      image_optim (~> 0.22)
     caxlsx (4.5.0)
       htmlentities (~> 4.3, >= 4.3.4)
       marcel (~> 1.0)
@@ -275,6 +275,7 @@ GEM
       activesupport (>= 7.1, < 9)
     execjs (2.10.2)
       json (>= 2)
+    exifr (1.5.1)
     faraday (2.17.0)
       faraday-net_http (>= 2.0, < 3.6)
       json
@@ -299,6 +300,7 @@ GEM
       railties (>= 3.1.0)
       sass (>= 3.3.0)
       sprockets-es6 (>= 0.9.0)
+    fspath (3.1.2)
     fugit (1.14.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -322,8 +324,15 @@ GEM
     htmlentities (4.4.2)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    image_optimizer (1.9.0)
+    image_optim (0.32.0)
+      exifr (~> 1.2, >= 1.2.2)
+      fspath (~> 3.0)
+      image_size (>= 1.5, < 4)
+      in_threads (~> 1.3)
+      progress (~> 3.0, >= 3.0.1)
     image_processing (2.3.1)
+    image_size (3.6.0)
+    in_threads (1.6.0)
     invisible_captcha (2.3.0)
       rails (>= 5.2)
     io-console (0.9.6)
@@ -487,6 +496,7 @@ GEM
       ssrf_filter (~> 1.6)
     prettyprint (0.2.1)
     prism (1.9.0)
+    progress (3.6.0)
     public_suffix (7.1.0)
     puma (8.2.1)
       nio4r (~> 2.0)
@@ -780,7 +790,7 @@ DEPENDENCIES
   capistrano-sidekiq
   capybara
   carrierwave
-  carrierwave-imageoptimizer
+  carrierwave-imageoptim
   collectie_nederland!
   daemons
   database_cleaner
