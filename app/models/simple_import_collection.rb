@@ -12,7 +12,7 @@
 #  collection_id       :bigint
 #
 class SimpleImportCollection < ImportCollection
-  DEFAULT_SETTINGS = {merge_data: true, primary_key: :stock_number, decimal_separator: ","}
+  DEFAULT_SETTINGS = {merge_data: true, primary_key: "stock_number", decimal_separator: ","}.freeze
 
   validates :file, presence: true
 

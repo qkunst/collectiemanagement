@@ -60,16 +60,16 @@ RSpec.describe "SimpleImportCollections", type: :request do
     end
 
     describe "GET #update" do
+      let(:file) { fixture_file_upload("simple_import.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", :binary) }
+
       it "regular update doesn't modify the work" do
-        file = fixture_file_upload("simple_import.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", :binary)
         post collection_simple_import_collections_path(collection), params: {simple_import_collection: {file: file}}
         patch collection_simple_import_collection_path(collection, SimpleImportCollection.last, params: {simple_import_collection: {primary_key: :stock_number}})
         work = collection.works.find_by(stock_number: "Qwma")
         expect(work.location).to be_nil
       end
 
-      it " update with write does modify the work" do
-        file = fixture_file_upload("simple_import.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", :binary)
+      it "update with write does modify the work" do
         post collection_simple_import_collections_path(collection), params: {simple_import_collection: {file: file}}
         patch collection_simple_import_collection_path(collection, SimpleImportCollection.last, params: {simple_import_collection: {primary_key: :stock_number}, write: true})
         work = collection.works.find_by(stock_number: "Qwma")
