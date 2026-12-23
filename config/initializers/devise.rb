@@ -288,7 +288,7 @@ Devise.setup do |config|
   # CENTRAL_LOGIN_CALLBACK_URL_MATCHER
   #
   config.omniauth :google_oauth2, Rails.application.credentials.google_client_id, Rails.application.credentials.google_client_secret, {scope: "userinfo.email,userinfo.profile,openid", prompt: "select_account", callback_path: GOOGLE_OAUTH2_CALLBACK_PATH_PROC, setup: SETUP_PROC}
-  config.omniauth :azureactivedirectory, Rails.application.credentials.azure_client_id, "e932d711-9b81-4583-bab4-eb323934de4f", {scope: "openid email profile", prompt: "select_account", callback_path: AZURE_CALLBACK_PATH_PROC, setup: SETUP_PROC}
+  config.omniauth :azureactivedirectory, Rails.application.credentials.azure_client_id, "common", {scope: "openid email profile", prompt: "select_account", callback_path: AZURE_CALLBACK_PATH_PROC, setup: SETUP_PROC}
   config.omniauth :central_login, Rails.application.credentials.central_login_id, Rails.application.credentials.central_login_secret, {client_options: {site: Rails.application.credentials.central_login_site}, scope: "openid email profile", callback_path: CENTRAL_LOGIN_CALLBACK_PATH_PROC, setup: SETUP_PROC}
 
   config.parent_mailer = "ApplicationMailer"

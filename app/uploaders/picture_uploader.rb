@@ -44,7 +44,12 @@ class PictureUploader < CarrierWave::Uploader::Base
   convert :jpg
   force_extension false
 
-  process optimize: [{quality: 80}]
+  process optimize: [
+    {
+      jpegoptim: true,
+      optipng: true
+    }
+  ]
 
   # Create different versions of your uploaded files:
   version :thumb do
@@ -52,21 +57,18 @@ class PictureUploader < CarrierWave::Uploader::Base
     force_extension false
 
     process resize_to_fit: [100, 100]
-    process optimize: [{quality: 50}]
   end
   version :big_thumb do
     convert :jpg
     force_extension false
 
     process resize_to_fit: [250, 250]
-    process optimize: [{quality: 60}]
   end
   version :screen do
     convert :jpg
     force_extension false
 
     process resize_to_fit: [1024, 1024]
-    process optimize: [{quality: 70}]
   end
 
   # Add a white list of extensions which are allowed to be uploaded.
