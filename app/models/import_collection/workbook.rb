@@ -170,7 +170,6 @@ module ImportCollection::Workbook
 
     lookup_artists!(parameters)
 
-    binding.irb
     new_obj = if merge_data
       collection.works_including_child_works.find_or_initialize_by({primary_key.to_sym => parameters[primary_key.to_sym]})
     else
