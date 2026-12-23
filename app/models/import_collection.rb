@@ -14,9 +14,12 @@
 #  collection_id       :bigint
 #
 class ImportCollection < ApplicationRecord
-  DEFAULT_SETTINGS = {merge_data: false, primary_key: :stock_number, decimal_separator: ","}
+  PRIMARY_KEY_VALUES = %w[stock_number id].freeze
+  DEFAULT_SETTINGS = {merge_data: false, primary_key: "stock_number", decimal_separator: ","}.freeze
 
   class ImportError < StandardError; end
+
+  validates :primary_key, inclusion: {in: PRIMARY_KEY_VALUES}
 
   include ImportCollection::Json
   include ImportCollection::Workbook
@@ -25,9 +28,17 @@ class ImportCollection < ApplicationRecord
   has_many :artists
   has_many :works
 
-  store :settings, accessors: [:header_row, :import_settings, :decimal_separator, :external_inventory, :primary_key, :merge_data]
+  store :settings, accessors: [:header_row, :import_settings, :decimal_separator, :external_inventory, "primary_key", :merge_data]
 
   mount_uploader :file, TableUploader
+
+  after_initialize :set_defaults
+
+  def set_defaults
+    self.merge_data = DEFAULT_SETTINGS[:merge_data] if merge_data.nil?
+    self.primary_key ||= DEFAULT_SETTINGS[:primary_key]
+    self.decimal_separator ||= DEFAULT_SETTINGS[:decimal_separator]
+  end
 
   def decimal_separator_with_fallback
     decimal_separator || ","
@@ -117,6 +128,6 @@ class ImportCollection < ApplicationRecord
   end
 
   def ignore_columns_generic
-    %w[id created_at updated_at imported_at created_by_id lognotes external_inventory html_cache other_structured_data appraisee_type]
+    %w[created_at updated_at imported_at created_by_id lognotes external_inventory html_cache other_structured_data appraisee_type]
   end
 end

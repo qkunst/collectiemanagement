@@ -124,6 +124,6 @@ class ImportCollectionsController < ApplicationController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def import_collection_params
-    params.require(:import_collection).permit(:file, :header_row, :external_inventory, :decimal_separator)
+    params.require(:import_collection).permit(:file, :header_row, :external_inventory, :decimal_separator, :primary_key, :merge_data)
   end
 end

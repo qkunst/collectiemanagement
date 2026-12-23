@@ -15,7 +15,7 @@
     <% @import_collections.each do |import_collection| %>
       <tr>
         <td><%= link_to (I18n.l import_collection.created_at, format: :short), collection_simple_import_collection_path(@collection, import_collection) %></td>
-        <td><%=import_collection.file_extension %></td>
+        <td><%= import_collection.file_extension %></td>
       </tr>
     <% end %>
   </tbody>

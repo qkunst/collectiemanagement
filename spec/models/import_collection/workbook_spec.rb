@@ -44,7 +44,7 @@ RSpec.describe ImportCollection::Workbook, type: :model do
       end
 
       it "should include must have appraisal keys" do
-        expect(ImportCollection.new.columns_for_select[:appraisals].sort).to match(["appraised_on", "market_value", "replacement_value", "appraised_by", "reference", "market_value_min", "market_value_max", "replacement_value_min", "replacement_value_max", "notice"].sort)
+        expect(ImportCollection.new.columns_for_select[:appraisals].sort).to match(["id", "appraised_on", "market_value", "replacement_value", "appraised_by", "reference", "market_value_min", "market_value_max", "replacement_value_min", "replacement_value_max", "notice"].sort)
       end
     end
     describe "#update" do
@@ -145,6 +145,26 @@ RSpec.describe ImportCollection::Workbook, type: :model do
         expect {
           i.read
         }.to raise_error(ImportCollection::FailedImportError)
+      end
+    end
+
+    describe "#write_table" do
+      let(:import_collection) {
+        ImportCollection.create(
+          collection: collections(:collection_with_works),
+          file: File.open(Rails.root.join("spec/fixtures/files/update-appraisal.xlsx").to_s),
+          settings: {
+            "merge_data" => "1", "primary_key" => "stock_number", "decimal_separator" => ",", "header_row" => "", "external_inventory" => "0", "import_settings" => {"adres_en_of_gebouwdeel" => {"split_strategy" => "split_nothing", "assign_strategy" => "append"}, "id" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["work.id"]}, "inventarisnummer" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["work.stock_number"]}, "marktwaarde_" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["appraisals.market_value"]}, "vervangingswaarde_" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["appraisals.replacement_value"]}, "waardering_door" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["appraisals.appraised_by"]}, "waardering_op" => {"split_strategy" => "split_nothing", "assign_strategy" => "append", "fields" => ["appraisals.appraised_on"]}}
+          }
+        )
+      }
+      let(:work) { works(:work2) }
+      it "should allow for updating work with appraisals and location" do
+        expect {
+          expect {
+            import_collection.write_table
+          }.to change(Appraisal, :count).by(1)
+        }.not_to change(Work, :count)
       end
     end
   end

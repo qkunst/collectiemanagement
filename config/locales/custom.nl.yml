@@ -808,6 +808,7 @@ nl:
         decimal_separator: Scheidingsteken decimalen
         external_inventory: Externe inventarisatie
         primary_key: Koppelvlak
+        merge_data: Gegevens samenvoegen
   report:
     titles:
       balance_category: Balanscategorie

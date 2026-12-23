@@ -18,7 +18,7 @@
     <% end %>
   </div>
   <div class="medium-4 columns">
-    <%= f.input :primary_key, collection: [:stock_number, :id].collect{|a| [Work.human_attribute_name(a), a]}%>
+    <%= f.input :primary_key, collection: ImportCollection::PRIMARY_KEY_VALUES.collect{|a| [Work.human_attribute_name(a), a]}%>
     </div>
   <div class="medium-4 columns">
     <% if @simple_import_collection.file_extension == "csv" %>

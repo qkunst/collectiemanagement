@@ -12,16 +12,9 @@
 #  collection_id       :bigint
 #
 class SimpleImportCollection < ImportCollection
-  validates :file, presence: true
-
-  after_initialize :set_defaults
   DEFAULT_SETTINGS = {merge_data: true, primary_key: :stock_number, decimal_separator: ","}
 
-  def set_defaults
-    self.merge_data = DEFAULT_SETTINGS[:merge_data]
-    self.primary_key ||= DEFAULT_SETTINGS[:primary_key]
-    self.decimal_separator ||= DEFAULT_SETTINGS[:decimal_separator]
-  end
+  validates :file, presence: true
 
   def import_settings
     @import_settings ||= workbook.sheet.table.header.to_symbols.map do |column_name|

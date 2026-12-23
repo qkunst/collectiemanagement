@@ -3,12 +3,12 @@
   <%= f.error_notification %>
 
   <div class="form-inputs">
-    <hr/>
+    <hr>
 
     <div class="row">
       <div class="large-8 columns">
-        <%= f.input :file, hint: "Gebruik dit upload veld alleen wanneer je een bijgewerkte versie van hetzelfde bestand hebt. Wil je extra werken importeren, #{link_to 'maak dan een nieuwe import', new_collection_import_collection_path(@collection)}. Bij het importeren worden eerder geïmporteerde werken met dezelfde importer verwijderd.".html_safe %>
-        <%= f.input :external_inventory, as: :boolean%>
+        <%= f.input :file, hint: sanitize("Gebruik dit upload veld alleen wanneer je een bijgewerkte versie van hetzelfde bestand hebt. Wil je extra werken importeren, #{link_to 'maak dan een nieuwe import', new_collection_import_collection_path(@collection)}. Bij het importeren worden eerder geïmporteerde werken met dezelfde importer verwijderd.") %>
+        <%= f.input :external_inventory, as: :boolean %>
       </div>
       <div class="large-4 columns">
         <h4>Geavanceerd</h4>
@@ -17,13 +17,15 @@
         <%= f.label :decimal_separator %>
         <%= f.select :decimal_separator, [",","."], value: @import_collection.decimal_separator_with_fallback %>
         <div class="hint">In Nederland is dit over het algemeen een komma, in de VS een punt.</div>
+        <%= f.input :merge_data, as: :boolean, hint: "Het rijnummer waarin de kolomhoofden staan" %>
+        <%= f.input :primary_key, collection: ImportCollection::PRIMARY_KEY_VALUES.collect{|a| [Work.human_attribute_name(a), a]} %>
       </div>
       </div>
     </div>
   </div>
   <% if !@import_collection.static_column_import_settings? %>
   <div class="import_collection">
-    <hr/>
+    <hr>
     <div class="row">
       <div class="large-8 columns">
         <h3>Te importeren tabel</h3>
@@ -36,7 +38,7 @@
     </div>
 
 
-    <%= render partial: 'import_table'%>
+    <%= render partial: 'import_collections/import_table' %>
   </div>
   <% end %>
   <div class="form-actions">
