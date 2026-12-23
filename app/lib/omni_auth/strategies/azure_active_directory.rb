@@ -14,18 +14,6 @@ module OmniAuth
     class AzureActiveDirectory
       private
 
-      def verify_options
-        issuer = ->(issuer) { Regexp.new("^A#{issuer}$".gsub("{tenantid}", ".*")) }
-        {:verify_expiration => true,
-         :algorithms => %w[RS256],
-         :verify_not_before => true,
-         :verify_iat => true,
-         :verify_iss => true,
-         "iss" => issuer,
-         :verify_aud => true,
-         "aud" => client_id}
-      end
-
       ##
       # Stores the nonce generated nonces; optional response for cookie binding
       #

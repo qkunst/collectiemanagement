@@ -6,7 +6,7 @@ GIT
 
 GIT
   remote: https://github.com/murb/omniauth-azure-activedirectory.git
-  revision: 0a1bc4577405fa5c17cdf7b8230c5a436661df87
+  revision: 67d9a12a91245d33ab81b35a1243fe9ff6faab02
   specs:
     omniauth-azure-activedirectory (1.1.0)
       jwt (> 2.2)
