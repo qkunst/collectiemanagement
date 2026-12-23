@@ -1,11 +1,14 @@
 require "jwt"
 require "omniauth"
+require "omniauth-azure-activedirectory"
 require "openssl"
 require "securerandom"
 
 ####
 # Monkey patching the updated azuread gem from Microsoft 2015: https://github.com/murb/omniauth-azure-activedirectory.git
 ####
+
+puts "MONKEY PATCHING!"
 
 module OmniAuth
   module Strategies
