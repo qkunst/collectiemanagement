@@ -35,9 +35,9 @@ class ImportCollection < ApplicationRecord
   after_initialize :set_defaults
 
   def set_defaults
-    self.merge_data = DEFAULT_SETTINGS[:merge_data] if merge_data.nil?
-    self.primary_key ||= DEFAULT_SETTINGS[:primary_key]
-    self.decimal_separator ||= DEFAULT_SETTINGS[:decimal_separator]
+    self.merge_data = self.class::DEFAULT_SETTINGS[:merge_data] if merge_data.nil?
+    self.primary_key ||= self.class::DEFAULT_SETTINGS[:primary_key]
+    self.decimal_separator ||= self.class::DEFAULT_SETTINGS[:decimal_separator]
   end
 
   def decimal_separator_with_fallback
