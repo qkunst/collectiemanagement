@@ -27,7 +27,7 @@ SETUP_PROC = lambda do |env|
 
     client_options = provider.options&.[]("client_options")
     strategy.options[:client_id] = provider.client_id
-    strategy.options[:client_options] = client_options if client_options.any?
+    strategy.options[:client_options] = client_options if client_options.present?
     strategy.options[:client_secret] = provider.secret
   end
 end
