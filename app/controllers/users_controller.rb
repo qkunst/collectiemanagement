@@ -37,7 +37,8 @@ class UsersController < ApplicationController
       [:google_oauth2, :azureactivedirectory]
     end
 
-    @auth_provider_uuid = params[:auth_provider_uuid] if params[:auth_provider_uuid].to_s.match?(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)
+    unvalidated_provider_uuid = params[:auth_provider_uuid] || params[:provider_uuid]
+    @auth_provider_uuid = unvalidated_provider_uuid if unvalidated_provider_uuid.to_s.match?(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/)
   end
 
   def update
