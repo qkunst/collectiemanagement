@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+OmniAuth.config.logger = Rails.logger
+
 CALLBACK_URL_MATCHER = /\A\/users\/auth\/([a-z0-9_]{5,})\/callback\/?([0-z0-9-]*)$/
 GOOGLE_OAUTH2_CALLBACK_URL_MATCHER = /\A\/users\/auth\/google_oauth2\/callback\/?([0-z0-9-]*)$/
 AZUREACTIVEDIRECTORY_CALLBACK_URL_MATCHER = /\A\/users\/auth\/azureactivedirectory\/callback\/?([0-z0-9-]*)$/
@@ -13,7 +15,7 @@ SETUP_PROC = lambda do |env|
     uuid = env["rack.session"][:provider_uuid] || match_data[2]
     provider = Auth::Provider.find_by(strategy: strategy.name, uuid:)
   else
-    provider_uuid = request.params["provider_uuid"]
+    provider_uuid = request.params["provider_uuid"] || request.params["auth_provider_uuid"]
     env["rack.session"][:provider_uuid] = provider_uuid
     provider = Auth::Provider.find_by(strategy: strategy.name, uuid: provider_uuid)
   end
@@ -23,8 +25,9 @@ SETUP_PROC = lambda do |env|
       strategy.options.tenant = tenant
     end
 
+    client_options = provider.options&.[]("client_options")
     strategy.options[:client_id] = provider.client_id
-    strategy.options[:client_options] = provider.options&.[]("client_options")
+    strategy.options[:client_options] = client_options if client_options.any?
     strategy.options[:client_secret] = provider.secret
   end
 end
