@@ -94,7 +94,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   private
 
   def unknown_provider?
-    uuid = params[:provider_uuid]
+    uuid = params[:provider_uuid] || params[:auth_provider_uuid]
     uuid.present? && Auth::Provider.find_by(strategy: action_name, uuid:).nil?
   end
 
