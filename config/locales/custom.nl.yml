@@ -178,6 +178,11 @@ nl:
       time_span: Gebeurtenis
       timespan: Gebeurtenis
     values:
+      provider:
+        strategy:
+          azureactivedirectory: Microsoft
+          google_oauth2: Google
+          central_login: Central Login
       collection_attributes:
         attribute_type:
           description:

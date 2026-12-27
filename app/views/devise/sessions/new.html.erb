@@ -4,20 +4,24 @@
   <p>Welkom in de <%= I18n.t("application.name") %> webapplicatie. Indien u bent geautoriseerd kunt u inloggen om toegang te krijgen tot de collectie van uw organisatie.</p>
 
 <% if !Rails.application.credentials.central_login_id || Rails.env.development? %>
+  <div class="callout primary">De inlogwijze is aangepast. U begint nu altijd met het invullen van uw e-mailadres, ook wanneer u bijvoorbeeld via Microsoft of Google inlogt. In de tweede stap wordt u ofwel doorgeleidt naar de andere inlogmethode, of krijgt u de mogelijkheid om uw wachtwoord in te voeren.</div>
   <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
     <div class="form-inputs">
-      <%= f.input :email, required: false, autofocus: true %>
-      <%= f.input :password, required: false %>
-      <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
+      <%= f.input :email, required: false, autofocus: !resource.email.present? %>
+      <div <% unless resource.email.present? %> class="hide" <% end %>>
+      <%= f.input :password, required: false, autofocus: resource.email.present? %>
+      </div>
     </div>
 
     <div class="form-actions">
       <%= f.button :submit, "Inloggen", class: 'button' %>
     </div>
+
   <% end %>
+<% else %>
+  <%= render "devise/shared/links" %>
 <% end %>
 
-<%= render "devise/shared/links" %>
 </div>
 
 <div class="medium-4 columns">

@@ -55,8 +55,8 @@
       <label>Collectie lokaliteiten</label>
       <%= f.select :geoname_summary_ids, @collection.geoname_summary_values, {}, multiple: true, class: 'select2 geoname-select' %>
       <% unless @parent_collection %>
-        <%= f.association :parent_collection, collection: @collection.possible_parent_collections(user: current_user).sort_by(&:to_label), input_html: {class: 'chosen-select'}%>
-      <% end%>
+        <%= f.association :parent_collection, collection: @collection.possible_parent_collections(user: current_user).sort_by(&:to_label), input_html: {class: 'chosen-select'} %>
+      <% end %>
     </div>
   </section>
   <section id="stages">
@@ -110,24 +110,25 @@
     </fieldset>
     <fieldset class="form-inputs">
       <legend>Basis collectie</legend>
-      <%= f.input :base, hint: "Selecteer 'basis collectie' wanneer deze collectie de thema's en clusters dient te bevatten voor alle onderliggende collecties. Hierna worden de thema's en collecties automatisch gekoppeld aan deze collectie. Dit laatste kan niet meer teruggedraaid worden."%>
+      <%= f.input :base, hint: "Selecteer 'basis collectie' wanneer deze collectie de thema's en clusters dient te bevatten voor alle onderliggende collecties. Hierna worden de thema's en collecties automatisch gekoppeld aan deze collectie. Dit laatste kan niet meer teruggedraaid worden." %>
     </fieldset>
     <fieldset class="form-inputs">
       <legend>Overige opties</legend>
       <%= f.input :appraise_with_ranges, hint: "Standaard wordt gewaardeerd met willekeurige prijzen, als deze optie is ingeschakeld kan er slechts gekozen worden uit een beperkt aantal prijsranges." %>
       <%= f.input :show_library, hint: "Activeert bibliotheek functie (referenties naar niet-digitale documentatie)" %>
+      <%= f.input :commercial, hint: "Toon verhuurprijzen" %>
       <%= f.input :show_availability_status, hint: "Wanneer beschikbaarheid wordt gebruikt in een collectie wordt deze hiermee zichtbaar gemaakt." %>
     </fieldset>
     <fieldset class="form-inputs">
       <legend>PDF Export instellingen</legend>
       <%= f.input :unique_short_code, hint: "Unieke code om de collectie extern te identificeren ((p)pid prefix)" %>
-      <%= f.input :pdf_title_export_variants_text, hint: "Gebruik YAML syntax om extra varianten te maken"%>
+      <%= f.input :pdf_title_export_variants_text, hint: "Gebruik YAML syntax om extra varianten te maken" %>
     </fieldset>
   </section>
 </div>
 
   <div class="form-actions">
-    <p><br/></p>
+    <p><br ></p>
     <%= f.button :submit, class: :button %>
   </div>
 <% end %>
