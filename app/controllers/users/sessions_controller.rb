@@ -12,7 +12,7 @@ class Users::SessionsController < Devise::SessionsController
   def create
     if auth_strategy
       sign_out
-      redirect_to users_oauth_path(methods: [auth_strategy], auth_provider_uuid: auth_provider&.uuid), notice: "Uw organisatie vereist inloggen via #{I18n.t auth_provider.strategy, scope: "activerecord.values.provider.strategy"} om toegang te krijgen."
+      redirect_to users_oauth_path(methods: [auth_strategy], auth_provider_uuid: auth_provider&.uuid), notice: "Uw organisatie vereist inloggen via #{I18n.t auth_strategy, scope: "activerecord.values.provider.strategy"} om toegang te krijgen."
     elsif email && password.blank?
       redirect_to new_user_session_path(user: {email:})
     else

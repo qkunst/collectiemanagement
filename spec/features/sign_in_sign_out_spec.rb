@@ -6,8 +6,8 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
   let(:user) { users(:qkunst) }
   include FeatureHelper
 
-  let(:google_button_text) { "Log in met uw Google account" }
-  let(:microsoft_button_text) { "Log in met uw Microsoft account" }
+  let(:google_button_text) { "Ga verder met uw Google account" }
+  let(:microsoft_button_text) { "Ga verder met uw Microsoft account" }
 
   it "should sign in a regular user using password login" do
     password_login(user)
@@ -53,7 +53,7 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
     expect(existing_user_response).to match("Ongeldig e-mailadres of wachtwoord.")
 
     password_login(users(:admin))
-    expect(page.text).to match("Indien u bent geautoriseerd kunt u inloggen om toegang te krijgen tot de collectie van uw organisatie.")
+    expect(page.text).to match("Indien u bent geautoriseerd kunt u inloggen met Google om toegang te krijgen tot de collectie van uw organisatie.")
   end
 
   context "admin" do
@@ -67,7 +67,7 @@ RSpec.feature "Signin in and out (QSECIMP0011)" do
     it "should not allow password login as admin user" do
       password_login(user)
       expect(page.body).not_to match("Succesvol ingelogd")
-      expect(page.text).to match("Indien u bent geautoriseerd kunt u inloggen om toegang te krijgen tot de collectie van uw organisatie.")
+      expect(page.text).to match("Indien u bent geautoriseerd kunt u inloggen met Google om toegang te krijgen tot de collectie van uw organisatie.")
     end
 
     it "should not allow password login as admin user" do
