@@ -89,6 +89,7 @@ RSpec.describe "Works", type: :request do
       expect(response).to have_http_status(200)
     end
   end
+
   describe "GET /collections/:id/works" do
     it "shouldn't be publicly accessible!" do
       get collection_works_path(collection)
@@ -97,16 +98,18 @@ RSpec.describe "Works", type: :request do
     context "admin" do
       it "should be accessible when logged in as admin" do
         sign_in user
-        collection = collections(:collection1)
+        collection = collections(:collection_with_works)
         get collection_works_path(collection)
         expect(response).to have_http_status(200)
       end
+
       it "should be able to get an index" do
         sign_in user
         get collection_works_path(collection)
         expect(response).to have_http_status(200)
         expect(response.body).not_to match("<h3>wind</h3>")
       end
+
       describe "sorting and grouping" do
         it "should be able to get a grouped index" do
           sign_in user

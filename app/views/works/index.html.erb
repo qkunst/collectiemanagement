@@ -21,7 +21,7 @@
         <div class="right hide-for-print row columns" id="group_sort_display">
           <details class="right">
             <summary class="button tertiary right">Weergave</summary>
-              <div class="details__body details__body--overlay display__body--wider  small-12 columns" >
+              <div class="details__body details__body--overlay display__body--wider  small-12 columns">
               <%= simple_fields_for @work_display_form do |work_display_form| %>
                 <div class="row">
                 <% unless current_user.read_only? %>
@@ -50,7 +50,7 @@
           <% if can?(:download_datadump, @collection) or can?(:download_photos, @collection) or can?(:download_pdf, @collection) %>
             <details class="right">
               <summary class="button tertiary right">Download</summary>
-              <div class="details__body details__body--overlay small-12 columns" >
+              <div class="details__body details__body--overlay small-12 columns">
                 <ul class="menu vertical">
                   <% if can? :download_datadump, @collection %>
                     <li><%= link_to ".xlsx", collection_works_path(@collection, format: :xlsx, params: @cleaned_params.merge({audience: :default})) %></li>
@@ -210,7 +210,7 @@
         <%= check_box_tag("selected_work_groups[all][]", "all", (params[:selected_work_groups] && params[:selected_works][@work_display_form.group] && params[:selected_works][@work_display_form.group][Work::Search::NOT_SET_VALUE]), id: "selected_work_groups_all_all", data: {work_count: @inventoried_objects_count}) unless Array(params[:ids]).any? %>
       </label>
 
-      <%= render partial: 'index_works', locals: {works: @works, max_index: @max_index} %>
+      <%= render partial: 'works/index_works', locals: {works: @works, max_index: @max_index} %>
     <% end %>
 
   </div>

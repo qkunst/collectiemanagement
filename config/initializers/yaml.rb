@@ -13,6 +13,7 @@ Rails.application.config.active_record.yaml_column_permitted_classes = [
   ActiveSupport::TimeWithZone,
   ActiveSupport::TimeZone,
   Hashie::Array,
-  OmniAuth::AuthHash
+  OmniAuth::AuthHash,
+  ActionController::Parameters
 ]
 ::ActiveRecord.yaml_column_permitted_classes = Rails.application.config.active_record.yaml_column_permitted_classes
